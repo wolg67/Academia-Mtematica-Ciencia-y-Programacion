@@ -1,0 +1,204 @@
+/*
+  Archivo: estilos.css
+  Descripción: Estilos personalizados para la plataforma AprendeYa
+*/
+body {
+    font-family: 'Poppins', sans-serif;
+}
+.course-card {
+    transition: all 0.3s ease;
+}
+.course-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+.category-section {
+    transition: all 0.3s ease;
+}
+.hero-bg {
+    background: #116CDD;
+   /*background: #116CDD;*/
+}
+/*Para la Rejilla*/
+.fondo-contenedor {
+    position: relative;
+    height: 100vh; /* h-screen */
+  }
+  
+  .fondo-rejilla {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0; /* inset-0 */
+    z-index: -10; /* -z-10 */
+    height: 100%; /* h-full */
+    width: 100%; /* w-full */
+    background-color: #3B82F6; /* bg-[#3B82F6] */
+    background-image: 
+      linear-gradient(to right, #313131 1px, transparent 1px),
+      linear-gradient(to bottom, #313131 2px, transparent 2px); /* bg-[linear-gradient(...)] */
+    background-size: 2rem 2rem; /* bg-[size:2rem_2rem] */
+  }
+
+/* -------- Tema claro / oscuro mediante variables CSS -------- */
+:root {
+    --bg: #f8fafc; /* fondo general (light) */
+    --text: #0f1724; /* texto principal (dark slate) */
+    --card-bg: #ffffff; /* tarjetas */
+    --mobile-menu-bg: #ffffff; /* fondo del menú móvil en modo claro */
+    --card-border: #e5e7eb;
+    --muted: #6b7280; /* texto secundario */
+    --primary: #3b82f6;
+    --secondary: #10b981;
+    --hero-bg: #116CDD;
+    --footer-bg: #0f1724;
+}
+
+/* Clase que activa el tema oscuro en el documento */
+.dark-theme {
+    --bg: #0b1220;
+    --text: #e6eef8;
+    --card-bg: #071022;
+    --mobile-menu-bg: #1F2937; /* fondo del menú móvil en modo oscuro */
+    --card-border: #172033;
+    --muted: #9ca3af;
+    --primary: #60a5fa;
+    --secondary: #34d399;
+    --hero-bg: #0b3a66;
+    --footer-bg: #020617;
+}
+
+/* Aplicar variables a elementos comunes */
+html, body {
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 220ms ease, color 220ms ease;
+}
+
+.hero-bg {
+    background: var(--hero-bg) !important;
+}
+
+.course-card {
+    background: var(--card-bg) !important;
+    border-color: var(--card-border) !important;
+    color: var(--text);
+}
+
+/* Helper classes usados en el HTML existente */
+.bg-light { background-color: var(--bg) !important; }
+.bg-dark { background-color: var(--footer-bg) !important; }
+.text-dark { color: var(--text) !important; }
+.text-light { color: var(--card-bg) !important; }
+.muted { color: var(--muted) !important; }
+
+/* Ajustes para textos y botones que usan colores grises por defecto */
+.text-gray-600 { color: var(--muted) !important; }
+.bg-white { background-color: var(--card-bg) !important; }
+.bg-gray-50 { background-color: var(--bg) !important; }
+
+/* Footer y elementos de contraste */
+footer#contacto {
+    background-color: var(--footer-bg) !important;
+    color: var(--text) !important;
+}
+
+/* Transiciones para un cambio de tema suave */
+a, button, .course-card, header, section, footer {
+    transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+/* Icono de tema: tamaño y alineación */
+#theme-toggle i { pointer-events: none; }
+
+/* Sombra y animación para logos de Zoom/Meet */
+.zoom-logo {
+    box-shadow: 0 8px 18px rgba(2,6,23,0.12);
+    transition: transform 320ms cubic-bezier(.2,.8,.2,1), box-shadow 320ms ease;
+    transform-origin: top center;
+    will-change: transform;
+}
+
+.zoom-logo:hover {
+    box-shadow: 0 20px 40px rgba(2,6,23,0.18);
+    animation: scale-up-top 360ms cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes scale-up-top {
+    0% {
+        transform: scale(0.96) translateY(-8px);
+    }
+    100% {
+        transform: scale(1.03) translateY(0);
+    }
+}
+
+/* Respetar preferencia Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+    .zoom-logo, .zoom-logo:hover {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Fondo del menú móvil controlado por la variable --mobile-menu-bg (modo claro/oscuro) */
+#mobile-menu {
+    background-color: var(--mobile-menu-bg) !important;
+    opacity: 1 !important; /* 0% transparencia (opaco) */
+    border: 1px solid #25323F; /* marco fino en modo claro */
+    box-shadow: 0 8px 18px rgba(2,6,23,0.08); /* sombra leve */
+    transition: background-color 220ms ease, opacity 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+/* Transición de entrada: slide desde la izquierda.
+   Se usa el cambio entre .hidden (display:none) y visible (sin .hidden).
+   Cuando se elimina la clase .hidden, el selector :not(.hidden) aplicará
+   la transformación y la transición animará el menú desde la izquierda. */
+#mobile-menu {
+    transform: translateX(-110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 260ms cubic-bezier(.2,.9,.2,1), opacity 220ms ease;
+}
+
+#mobile-menu:not(.hidden) {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* En modo oscuro el color del marco debe ser blanco */
+.dark-theme #mobile-menu {
+    border-color: #FFFFFF !important;
+}
+
+/* Subrayado animado en hover para enlaces del menú (desktop y mobile)
+   Línea de color fijo #1F2937 en modo claro y oscuro según petición */
+#desktop-menu a, #mobile-menu a, .menu-link {
+    position: relative;
+}
+
+#desktop-menu a::after, #mobile-menu a::after, .menu-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 2px;
+    width: 0;
+    background: #1F2937;
+    transition: width 180ms ease;
+}
+
+#desktop-menu a:hover::after, #mobile-menu a:hover::after, .menu-link:hover::after,
+#desktop-menu a:focus::after, #mobile-menu a:focus::after, .menu-link:focus::after {
+    width: 100%;
+}
+
+/* Hover específico: botones de la sección "Explora nuestros Cursos de Matemática y Ciencia" */
+.categoria-btn:hover {
+    background-color: #116ADA !important;
+    color: #ffffff !important;
+    border-color: #116ADA !important;
+}
+

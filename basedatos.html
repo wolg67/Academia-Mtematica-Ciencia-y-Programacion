@@ -1,0 +1,319 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+    <style>
+    .menu-link:hover {
+        color: #116CDD;
+    }
+
+    /* Hover específico para botones de categoría pedidos: fondo #116CDD y texto blanco en negrita */
+    .categoria-btn[data-categoria="todos"]:hover,
+    .categoria-btn[data-categoria="primaria"]:hover,
+    .categoria-btn[data-categoria="bachillerato"]:hover,
+    .categoria-btn[data-categoria="universitaria"]:hover,
+    .categoria-btn[data-categoria="ciencias"]:hover,
+    .categoria-btn[data-categoria="estadistica"]:hover {
+        background-color: #116CDD !important;
+        color: #ffffff !important;
+        border-color: #116CDD !important;
+        font-weight: 700 !important;
+    }
+
+    /* Cuando el tema es oscuro, forzar color negro y negrita para los botones solicitados (incluye hover) */
+    .dark-theme .categoria-btn[data-categoria="todos"],
+    .dark-theme .categoria-btn[data-categoria="primaria"],
+    .dark-theme .categoria-btn[data-categoria="bachillerato"],
+    .dark-theme .categoria-btn[data-categoria="universitaria"],
+    .dark-theme .categoria-btn[data-categoria="ciencias"],
+    .dark-theme .categoria-btn[data-categoria="estadistica"],
+    .dark-theme .categoria-btn[data-categoria="todos"]:hover,
+    .dark-theme .categoria-btn[data-categoria="primaria"]:hover,
+    .dark-theme .categoria-btn[data-categoria="bachillerato"]:hover,
+    .dark-theme .categoria-btn[data-categoria="universitaria"]:hover,
+    .dark-theme .categoria-btn[data-categoria="ciencias"]:hover,
+    .dark-theme .categoria-btn[data-categoria="estadistica"]:hover {
+        color: #000000 !important;
+        font-weight: 700 !important;
+    }
+
+    /* Forzar que en modo oscuro, al hacer hover, el texto sea blanco y en negrita (sobrescribe la regla anterior en el estado :hover) */
+    .dark-theme .categoria-btn[data-categoria="todos"]:hover,
+    .dark-theme .categoria-btn[data-categoria="primaria"]:hover,
+    .dark-theme .categoria-btn[data-categoria="bachillerato"]:hover,
+    .dark-theme .categoria-btn[data-categoria="universitaria"]:hover,
+    .dark-theme .categoria-btn[data-categoria="ciencias"]:hover,
+    .dark-theme .categoria-btn[data-categoria="estadistica"]:hover {
+        background-color: #0B3A66 !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        border-color: #0B3A66 !important;
+    }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos de Matemática y Ciencia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/CursosMatemáticaCiencia.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body class="bg-light text-dark min-h-screen" id="page-body">
+    <div class="min-h-screen bg-light text-dark">
+        <header class="bg-transparent shadow-md sticky top-0 z-50 backdrop-blur-md">
+            <div class="container mx-auto px-4 py-4 flex justify-between items-center relative">
+                <div class="flex items-center">
+                    <i class="fas fa-graduation-cap text-primary text-3xl mr-2"></i>
+                    <h1 class="text-2xl font-bold text-dark">Academia Cursos</h1>
+                </div>
+                <!-- Menú de escritorio (visible en md+) -->
+                <nav id="desktop-menu" class="hidden md:flex space-x-8 ml-8">
+                    <a href="index.html" class="font-medium transition menu-link">Inicio</a>
+                    <a href="#" class="font-medium transition menu-link" onclick="filtrarCategoria('primaria');return false;">Herramientas de Desarrollo</a>
+                    <a href="#" class="font-medium transition menu-link" onclick="filtrarCategoria('bachillerato');return false;">Lenguaje para Móviles</a>
+                    <a href="#" class="font-medium transition menu-link" onclick="filtrarCategoria('universitaria');return false;">Desarrollo Front end</a>
+                    <a href="#" class="font-medium transition menu-link" onclick="filtrarCategoria('estadistica');return false;">Desarrollo Backend</a>
+                    <a href="#" class="font-medium transition menu-link" onclick="filtrarCategoria('ciencias');return false;"> Herramientas de control de versiones</a>
+                </nav>
+                <!-- Botón menú móvil -->
+                <button id="menu-toggle" class="md:hidden text-dark focus:outline-none ml-auto">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+                <!-- Botón alternar tema -->
+                <button id="theme-toggle" aria-label="Alternar tema" class="ml-4 flex items-center gap-2 bg-transparent border border-transparent rounded-full p-2 hover:bg-white/10 focus:outline-none">
+                    <i id="theme-icon" class="fas fa-moon text-lg text-dark"></i>
+                </button>
+                <!-- Menú móvil -->
+                <nav id="mobile-menu" class="md:hidden hidden flex-col shadow-sm absolute left-0 top-16 rounded-lg w-3/4 max-w-xs z-50 text-left backdrop-blur-md">
+                    <a href="index.html" class="block px-6 py-3 font-medium transition menu-link">Inicio</a>
+                    <a href="#" class="block px-6 py-3 font-medium transition menu-link" onclick="filtrarCategoria('primaria');return false;">Herramientas de Desarrollo</a>
+                    <a href="#" class="block px-6 py-3 font-medium transition menu-link" onclick="filtrarCategoria('bachillerato');return false;">Lenguaje para Móviles</a>
+                    <a href="#" class="block px-6 py-3 font-medium transition menu-link" onclick="filtrarCategoria('universitaria');return false;">Desarrollo Front end</a>
+                    <a href="#" class="block px-6 py-3 font-medium transition menu-link" onclick="filtrarCategoria('estadistica');return false;">Desarrollo Backend</a>
+                    <a href="#" class="block px-6 py-3 font-medium transition menu-link" onclick="filtrarCategoria('ciencias');return false;">Herramientas de control de versiones</a>
+                </nav>
+            </div>
+        </header>
+        <main class="max-w-6xl mx-auto py-10 px-4">
+        <!-- Perfil del Profesor -->
+        <section class="flex flex-col items-center justify-center mb-10">
+            <img src="imagenes/WilliamLozano.svg" alt="William O Lozano G" class="w-40 h-40 rounded-full object-cover shadow-lg mb-4 border-4 border-primary">
+            <h2 class="text-2xl font-bold text-center mb-2">William O Lozano G</h2>
+            <p class="max-w-xl text-center text-gray-500 text-lg bg-white/80 rounded-xl p-4 shadow-md">
+                Soy profesor con 30+ años de experiencia enseñando a estudiantes de todos los niveles. En continua actualización en la Programación, con dominio de varios lenguajes. Me especializo en enseñar a programar desde cero. Iníciate en el Mundo de la Programación. Comienza aprender software y programas como Git, Github, Go, PHP, Python, Java, Kotlin, Flutter, HTML, CSS, JS, TScript, Tailwind CSS, READ, NODE.Js, NEXT.Js, PHP, SQL, MONGODB y muchos más. 
+            </p>
+        </section>
+        <!-- Sección Logos Zoom y Google Meet -->
+        <section class="flex flex-col items-center justify-center mb-10">
+            <div class="flex flex-row justify-center items-center gap-10 mb-4">
+                <img src="imagenes/Zomm Meet/Zoom.jpg" alt="Logo Zoom" class="w-24 h-24 object-contain zoom-logo rounded-lg" loading="lazy">
+                <img src="imagenes/Zomm Meet/Meet.jpg" alt="Logo Google Meet" class="w-24 h-24 object-contain zoom-logo rounded-lg" loading="lazy">
+            </div>
+            <p class="text-center text-lg font-semibold text-gray-500">Cursos Personales: Presenciales o Virtuales</p>
+            <p class="text-center text-lg font-semibold text-gray-500">Agenda tu Clase. Horario: </p>
+            <ul class="text-center text-lg font-semibold text-gray-500" style="font-size: 13px">
+                <li>Lunes a Viernes: 8:00 AM - 6:00 PM</li>
+                <li>Sábados: 2:00 PM - 6:00 PM</li>
+            </ul>
+        </section>
+            <h1 class="text-4xl font-bold mb-4 text-center">Explora nuestros Cursos de Programación</h1>
+            <p class="text-lg text-center mb-8">Descubre cursos por categoría y conoce la descripción de cada uno pasando el mouse sobre la imagen.</p>
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-primary hover:text-white transition" data-categoria="todos">Todos los cursos</button>
+                <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-primary hover:text-white transition" data-categoria="primaria">Herramientas de Desarrollo</button>
+                <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-primary hover:text-white transition" data-categoria="bachillerato">Lenguaje para Móviles</button>
+                <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-primary hover:text-white transition" data-categoria="universitaria">Desarrollo Front end</button>
+                <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-primary hover:text-white transition" data-categoria="estadistica">Desarrollo Backend</button>
+                <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-primary hover:text-white transition" data-categoria="ciencias">Herramientas de control de versiones</button>
+            </div>
+            <div id="galeria-cursos" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8"></div>
+        </main>
+        <!-- Footer -->
+        <footer class="bg-dark text-white py-8 mt-10">
+            <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">AprendeYa</h3>
+                    <p class="text-gray-400">Plataforma de educación en línea para iniciarse como desarrollador en programación.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Cursos</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#matematica" class="hover:text-white transition">HTML, CSS, JS</a></li>
+                        <li><a href="#ciencia" class="hover:text-white transition">Python</a></li>
+                        <li><a href="#ciencia" class="hover:text-white transition">Flutter</a></li>
+                        <li><a href="#programacion" class="hover:text-white transition">PHP</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Enlaces</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Inicio</a></li>
+                        <li><a href="#ciencia" class="hover:text-white transition">Git y GitHub</a></li>
+                        <li><a href="#programacion" class="hover:text-white transition">Kotlin y Java</a></li>
+                        <li><a href="#contacto" class="hover:text-white transition">Base de Datos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center"><i class="fas fa-envelope mr-2"></i> wolg67@gmail.com</li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-2"></i> +58 4247477976</li>
+                        <li class="flex items-center"><i class="fas fa-map-marker-alt mr-2"></i> Av. J10, Calle 19. Los Bloques. Antiguo Local ORGANIC. Frente a la Farmacia la Botica</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025-2028 AprendeYa. Todos los derechos reservados. Táchira, Venezuela.</p>
+                <p>Autor: William O Lozano G.</p>
+            </div>
+        </div>
+            
+        </footer>
+    </div>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Menú móvil toggle y visibilidad exclusiva (misma lógica que en index.html)
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const desktopMenu = document.getElementById('desktop-menu');
+        function closeMenus() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        if (menuToggle && mobileMenu) {
+            menuToggle.addEventListener('click', function() {
+                if (mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.remove('hidden');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+
+            // Mostrar el menú móvil al pasar el mouse sobre el icono
+            menuToggle.addEventListener('mouseenter', function() {
+                mobileMenu.classList.remove('hidden');
+            });
+
+            // Ocultar el menú móvil al salir el mouse del icono o del menú
+            menuToggle.addEventListener('mouseleave', function() {
+                setTimeout(() => {
+                    if (!mobileMenu.matches(':hover')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }, 0);
+            });
+
+            mobileMenu.addEventListener('mouseleave', function() {
+                mobileMenu.classList.add('hidden');
+            });
+
+            // Cierra el menú al hacer clic en un enlace
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Oculta el menú móvil si se redimensiona a escritorio
+            window.addEventListener('resize', function() {
+                if (window.innerWidth >= 768) {
+                    closeMenus();
+                }
+            });
+        }
+
+        // Datos de cursos
+        const cursos = [
+            { categoria: 'primaria', img: "imagenes/BaseDatos/SQL3.jpg", titulo: 'MySQL', descripcion: 'Comienza desde cero el aprendizaje de React, la biblioteca de JavaScriptcreada para construir interfaces de usuario. Con React, puedes crear componentes reutilizables.' },
+            { categoria: 'primaria', img: "imagenes/programacion/Node.jpg", titulo: 'Node.Js', descripcion: 'Comienza desde cero el aprendizaje de Node.Js, la herramienta que permite usar JavaScript para crear aplicaciones del lado del servidor.' },
+            { categoria: 'primaria', img: "imagenes/programacion/Next.jpg", titulo: 'Next.Js', descripcion: 'Next.js es un framework (una especie de "caja de herramientas") basado en React que ayuda a crear aplicaciones web modernas de forma más rápida, organizada y eficiente.' },
+            { categoria: 'bachillerato', img: "imagenes/programacion/Java.jpg", titulo: 'Java', descripcion: 'Aprende uno de los lenguajes más populares y utilizados en el mundo del desarrollo de software. Java es un lenguaje de programación de alto nivel, orientado a objetos. Ideal para crear software en Móviles como en PC.' },
+            { categoria: 'bachillerato', img: "imagenes/programacion/Kotlin.jpg", titulo: 'Kotlin', descripcion: 'Aprende Kotlin, el lenguaje de programación para el desarrollo de aplicaciones Android moderno. Su ventaja principal es que es totalmente compatible con Java y puede usarse junto a él en los mismos proyectos.' },
+            { categoria: 'bachillerato', img: "imagenes/programacion/Flutter.jpg", titulo: 'Flutter', descripcion: 'Aprende Flutter, un framework de desarrollo de aplicaciones móviles y multiplataforma. Se utiliza principalmente con el lenguaje Dart. Con Flutter, los desarrolladores pueden crear aplicaciones nativas para iOS, Android, web y escritorio.' },
+            { categoria: 'universitaria', img: "imagenes/programacion/HtmlCssJs.jpg", titulo: 'HTML, JS, CSS', descripcion: 'Aprende HTML el lenguaje básico para crear la estructura de una página web, CSS para el diseño y la apariencia visual y JavaScript que aporta interactividad y dinamismo en toda pagina web. Todos forman la base del desarrollo web frontend.' },
+            { categoria: 'universitaria', img: "imagenes/programacion/TypeScript.jpg", titulo: 'TypeScript', descripcion: 'Aprende TypeScript, el lenguaje de programación que extiende a JavaScript, añadiéndole tipado estático y otras características que ayudan a escribir código más seguro, ordenado, robusto y escalable, fácil de mantener.' },
+            
+            { categoria: 'universitaria', img: "imagenes/programacion/Talwind.jpg", titulo: 'Tailwind CSS', descripcion: 'Aprende Tailwind, el framework de CSS, una herramienta para desarrolladores y que es  ideal para diseñar interfaces web de forma rápida y personalizada. Con Tailwind pudes hacer diseño web sin escribir mucho CSS desde cero.' },
+
+            { categoria: 'estadistica', img: "imagenes/programacion/Python.jpg", titulo: 'Python', descripcion: 'Aprende Python, el lenguajes de programación más popular en el mundo, por su potencia, flexibilidad y accesibilidad. Moderno y versátil, con su sintaxis clara y legible, lo que lo hace fácil de aprender.' },
+            { categoria: 'estadistica', img: "imagenes/programacion/PHP.jpg", titulo: 'PHP', descripcion: 'Aprende PHP, el lenguaje de programación de servidores en el desarrollo web. Se ejecuta en el servidor, lo que permite generar contenido dinámico interactuar con bases de datos (como MySQL) y gestionar sesiones de usuarios.' },
+            { categoria: 'estadistica', img: "imagenes/programacion/MySQL.jpg", titulo: 'MySQL', descripcion: 'Aprende MySQL, el sistema de gestión de bases de datos relacional más utilizado en el desarrollo web que te permite acceder a las Bases de Datos mediante el lenguaje SQL para consultar, insertar, actualizar y eliminar datos.' },
+            { categoria: 'ciencias', img: "imagenes/programacion/Git.jpg", titulo: 'Git', descripcion: 'Aprende Git, el sistema de control de versiones, diseñado para ayudar a los desarrolladores a rastrear y gestionar cambios en su código a lo largo del tiempo. Imprescindible para todo desarrollador.' },
+            { categoria: 'ciencias', img: "imagenes/programacion/GitHub.jpg", titulo: 'GitHub', descripcion: 'Aprende GitHub, la plataforma en la nube basada en el sistema de control de versiones Git, que permite almacenar, gestionar y colaborar en proyectos de código de forma sencilla y segura. Imprescindible para todo desarrollador.' },
+
+            { categoria: 'ciencias', img: "imagenes/programacion/VSCode.jpg", titulo: 'VS Code', descripcion: 'Aprende Visual Studio Code (VS Code) el editor de código fuente gratuito y ligero, una de las herramientas más usadas para escribir y gestionar código. Imprescindible para todo desarrollador.' },
+        ];
+
+        const galeria = document.getElementById('galeria-cursos');
+        const btns = document.querySelectorAll('.categoria-btn');
+
+        // Exponer función global para que los enlaces inline onclick puedan llamarla
+        window.filtrarCategoria = function(cat) {
+            renderGaleria(cat);
+            // actualizar estado visual de botones
+            btns.forEach(btn => {
+                if (btn.dataset.categoria === cat) {
+                    btn.classList.add('categoria-activa');
+                } else {
+                    btn.classList.remove('categoria-activa');
+                }
+            });
+            // cerrar menú móvil si está abierto
+            try {
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+            } catch (e) {}
+            // hacer scroll a la galería (si existe)
+            if (galeria) galeria.scrollIntoView({behavior:'smooth'});
+        };
+
+        function renderGaleria(filtro) {
+            if (!galeria) return;
+            galeria.innerHTML = '';
+            let filtrados = filtro === 'todos' ? cursos : cursos.filter(c => c.categoria === filtro);
+            filtrados.forEach(curso => {
+                const div = document.createElement('div');
+                div.className = 'relative foto-curso rounded-xl overflow-hidden shadow-lg bg-white fade-in';
+                div.innerHTML = `
+                    <img src="${curso.img}" alt="${curso.titulo}" class="w-full h-48 object-cover">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-2 text-white text-lg font-semibold">${curso.titulo}</div>
+                    <div class="descripcion-hover">${curso.descripcion}</div>
+                `;
+                galeria.appendChild(div);
+            });
+        }
+
+        btns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                btns.forEach(b => b.classList.remove('categoria-activa'));
+                btn.classList.add('categoria-activa');
+                renderGaleria(btn.dataset.categoria);
+            });
+        });
+
+        // Inicializar
+        renderGaleria('todos');
+        if (btns[0]) btns[0].classList.add('categoria-activa');
+
+        // Botón flotante scroll top
+        const btnScrollTop = document.getElementById('btn-scroll-top');
+        if (btnScrollTop) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 200) {
+                    btnScrollTop.classList.remove('opacity-0', 'pointer-events-none');
+                    btnScrollTop.classList.add('opacity-100');
+                } else {
+                    btnScrollTop.classList.add('opacity-0', 'pointer-events-none');
+                    btnScrollTop.classList.remove('opacity-100');
+                }
+            });
+            btnScrollTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+    });
+    </script>
+<!-- Botón flotante ir al inicio -->
+<button id="btn-scroll-top" title="Ir al inicio" class="fixed bottom-6 right-6 z-50 bg-primary text-white rounded-full shadow-lg p-4 text-2xl hover:bg-blue-700 transition-opacity opacity-0 pointer-events-none" aria-label="Ir al inicio">
+    <i class="fas fa-arrow-up"></i>
+</button>
+</body>
+</html>

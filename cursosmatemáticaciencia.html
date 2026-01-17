@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <style>
+    .menu-link:hover {
+        color: #116CDD;
+    }
+
+    /* Hover específico para botones de categoría pedidos: fondo #116CDD y texto blanco en negrita */
+    .categoria-btn[data-categoria="todos"]:hover,
+    .categoria-btn[data-categoria="primaria"]:hover,
+    .categoria-btn[data-categoria="bachillerato"]:hover,
+    .categoria-btn[data-categoria="universitaria"]:hover,
+    .categoria-btn[data-categoria="ciencias"]:hover,
+    .categoria-btn[data-categoria="estadistica"]:hover {
+        background-color: #116CDD !important;
+        color: #ffffff !important;
+        border-color: #116CDD !important;
+        font-weight: 700 !important;
+    }
+
+    /* Cuando el tema es oscuro, forzar color negro y negrita para los botones solicitados (incluye hover) */
+    .dark-theme .categoria-btn[data-categoria="todos"],
+    .dark-theme .categoria-btn[data-categoria="primaria"],
+    .dark-theme .categoria-btn[data-categoria="bachillerato"],
+    .dark-theme .categoria-btn[data-categoria="universitaria"],
+    .dark-theme .categoria-btn[data-categoria="ciencias"],
+    .dark-theme .categoria-btn[data-categoria="estadistica"],
+    .dark-theme .categoria-btn[data-categoria="todos"]:hover,
+    .dark-theme .categoria-btn[data-categoria="primaria"]:hover,
+    .dark-theme .categoria-btn[data-categoria="bachillerato"]:hover,
+    .dark-theme .categoria-btn[data-categoria="universitaria"]:hover,
+    .dark-theme .categoria-btn[data-categoria="ciencias"]:hover,
+    .dark-theme .categoria-btn[data-categoria="estadistica"]:hover {
+        color: #000000 !important;
+        font-weight: 700 !important;
+    }
+
+    /* Forzar que en modo oscuro, al hacer hover, el texto sea blanco y en negrita (sobrescribe la regla anterior en el estado :hover) */
+    .dark-theme .categoria-btn[data-categoria="todos"]:hover,
+    .dark-theme .categoria-btn[data-categoria="primaria"]:hover,
+    .dark-theme .categoria-btn[data-categoria="bachillerato"]:hover,
+    .dark-theme .categoria-btn[data-categoria="universitaria"]:hover,
+    .dark-theme .categoria-btn[data-categoria="ciencias"]:hover,
+    .dark-theme .categoria-btn[data-categoria="estadistica"]:hover {
+        background-color: #0B3A66 !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        border-color: #0B3A66 !important;
+    }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos de Matemática y Ciencia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/CursosMatemáticaCiencia.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body class="bg-light text-dark min-h-screen" id="page-body">
+    <div class="min-h-screen bg-light text-dark">
+        <header class="bg-transparent shadow-md sticky top-0 z-50 backdrop-blur-md">
+            <div class="container mx-auto px-4 py-4 flex justify-between items-center relative">
+                <div class="flex items-center">
+                    <i class="fas fa-graduation-cap text-primary text-3xl mr-2"></i>
+                    <h1 class="text-2xl font-bold text-dark">AprendeYa Cursos de Matemática y Ciencias</h1>
+                </div>
+                <!-- Menú de escritorio (visible en md+) -->
+                <nav id="desktop-menu" class="hidden md:flex space-x-8 ml-8">
+                    <a href="index.html" class="font-medium transition menu-link">Inicio</a>
+                    <a href="#" class="font-medium transition menu-link" onclick="filtrarCategoria('primaria');return false;">Matemática de primaria</a>
+                    <a href="#" class="font-medium transition menu-link" onclick="filtrarCategoria('bachillerato');return false;">Matemática de Bachillerato</a>
+                    <a href="#" class="font-medium transition menu-link" onclick="filtrarCategoria('universitaria');return false;">Matemática Universitaria</a>
+                    <a href="#" class="font-medium transition menu-link" onclick="filtrarCategoria('estadistica');return false;">Estadística</a>
+                    <a href="#" class="font-medium transition menu-link" onclick="filtrarCategoria('ciencias');return false;">Ciencias</a>
+                </nav>
+                <!-- Botón menú móvil -->
+                <button id="menu-toggle" class="md:hidden text-dark focus:outline-none ml-auto">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+                <!-- Botón alternar tema -->
+                <button id="theme-toggle" aria-label="Alternar tema" class="ml-4 flex items-center gap-2 bg-transparent border border-transparent rounded-full p-2 hover:bg-white/10 focus:outline-none">
+                    <i id="theme-icon" class="fas fa-moon text-lg text-dark"></i>
+                </button>
+                <!-- Menú móvil -->
+                <nav id="mobile-menu" class="md:hidden hidden flex-col shadow-sm absolute left-0 top-16 rounded-lg w-3/4 max-w-xs z-50 text-left backdrop-blur-md">
+                    <a href="index.html" class="block px-6 py-3 font-medium transition menu-link">Inicio</a>
+                    <a href="#" class="block px-6 py-3 font-medium transition menu-link" onclick="filtrarCategoria('primaria');return false;">Matemática de primaria</a>
+                    <a href="#" class="block px-6 py-3 font-medium transition menu-link" onclick="filtrarCategoria('bachillerato');return false;">Matemática de Bachillerato</a>
+                    <a href="#" class="block px-6 py-3 font-medium transition menu-link" onclick="filtrarCategoria('universitaria');return false;">Matemática Universitaria</a>
+                    <a href="#" class="block px-6 py-3 font-medium transition menu-link" onclick="filtrarCategoria('estadistica');return false;">Estadística</a>
+                    <a href="#" class="block px-6 py-3 font-medium transition menu-link" onclick="filtrarCategoria('ciencias');return false;">Ciencias</a>
+                </nav>
+            </div>
+        </header>
+        <main class="max-w-6xl mx-auto py-10 px-4">
+        <!-- Perfil del Profesor -->
+        <section class="flex flex-col items-center justify-center mb-10">
+            <img src="imagenes/WilliamLozano.svg" alt="William O Lozano G" class="w-40 h-40 rounded-full object-cover shadow-lg mb-4 border-4 border-primary">
+            <h2 class="text-2xl font-bold text-center mb-2">William O Lozano G</h2>
+            <p class="max-w-xl text-center text-gray-500 text-lg bg-white/80 rounded-xl p-4 shadow-md">
+                Soy profesor con 30+ años de experiencia enseñando Matemática y Ciencia a estudiantes de todos los niveles. En continua actualización en la Programación, con dominio de varios lenguajes. Me especializo en enseñar a programar desde cero. Mi pasión es motivar y guiar a mis alumnos para que alcancen su máximo potencial, utilizando metodologías puntuales y recursos digitales modernos.
+            </p>
+        </section>
+        <!-- Sección Zoom y Google Meet -->
+    <section class="flex flex-col items-center justify-center mb-10">
+        <div class="flex flex-row justify-center items-center gap-10 mb-4">
+            <img src="imagenes/Zomm Meet/Zoom.svg" alt="Logo Zoom" class="w-24 h-24 object-contain zoom-logo rounded-lg" loading="lazy">
+            <img src="imagenes/Zomm Meet/Meet.svg" alt="Logo Google Meet" class="w-24 h-24 object-contain zoom-logo rounded-lg" loading="lazy">
+        </div>
+        <p class="text-center text-lg font-semibold text-gray-500">Clases Personales: Presenciales o Virtuales</p>
+        <p class="text-center text-lg font-semibold text-gray-500">Agenda tu Clase. Horario: </p>
+            <ul class="text-center text-lg font-semibold text-gray-500" style="font-size: 13px ">
+                <li>Lunes a Viernes: 8:00 AM - 6:00 PM</li>
+                <li>Sábados: 2:00 PM - 6:00 PM</li>
+            </ul>
+    </section>
+            <h1 class="text-4xl font-bold mb-4 text-center">Explora nuestros Cursos de Matemática y Ciencia</h1>
+            <p class="text-lg text-center mb-8">Descubre cursos por categoría y conoce la descripción de cada uno pasando el mouse sobre la imagen.</p>
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-primary hover:text-white transition" data-categoria="todos">Todos los cursos</button>
+                <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-primary hover:text-white transition" data-categoria="primaria">Matemática de primaria</button>
+                <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-primary hover:text-white transition" data-categoria="bachillerato">Matemática de Bachillerato</button>
+                <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-primary hover:text-white transition" data-categoria="universitaria">Matemática Universitaria</button>
+                <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-primary hover:text-white transition" data-categoria="estadistica">Estadística</button>
+                <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-100 hover:bg-primary hover:text-white transition" data-categoria="ciencias">Ciencias</button>
+            </div>
+            <div id="galeria-cursos" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8"></div>
+        </main>
+        <!-- Footer -->
+        <footer class="bg-dark text-white py-8 mt-10">
+            <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">AprendeYa</h3>
+                    <p class="text-gray-400">Plataforma de educación en línea para ciencia, matemática y programación.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Cursos</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#matematica" class="hover:text-white transition">Matemáticas</a></li>
+                        <li><a href="#ciencia" class="hover:text-white transition">Química</a></li>
+                        <li><a href="#ciencia" class="hover:text-white transition">Física</a></li>
+                        <li><a href="#programacion" class="hover:text-white transition">Programación</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Enlaces</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Inicio</a></li>
+                        <li><a href="#ciencia" class="hover:text-white transition">Ciencia</a></li>
+                        <li><a href="#programacion" class="hover:text-white transition">Programación</a></li>
+                        <li><a href="#contacto" class="hover:text-white transition">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center"><i class="fas fa-envelope mr-2"></i> wolg67@gmail.com</li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-2"></i> +58 4247477976</li>
+                        <li class="flex items-center"><i class="fas fa-map-marker-alt mr-2"></i> Av. J10, Calle 19. Los Bloques. Antiguo Local ORGANIC. Frente a la Farmacia la Botica</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025-2028 AprendeYa. Todos los derechos reservados. Táchira, Venezuela.</p>
+                <p>Autor: William O Lozano G.</p>
+            </div>
+        </div>
+            
+        </footer>
+    </div>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Menú móvil toggle y visibilidad exclusiva (misma lógica que en index.html)
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const desktopMenu = document.getElementById('desktop-menu');
+        function closeMenus() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        if (menuToggle && mobileMenu) {
+            menuToggle.addEventListener('click', function() {
+                if (mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.remove('hidden');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+
+            // Mostrar el menú móvil al pasar el mouse sobre el icono
+            menuToggle.addEventListener('mouseenter', function() {
+                mobileMenu.classList.remove('hidden');
+            });
+
+            // Ocultar el menú móvil al salir el mouse del icono o del menú
+            menuToggle.addEventListener('mouseleave', function() {
+                setTimeout(() => {
+                    if (!mobileMenu.matches(':hover')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }, 0);
+            });
+
+            mobileMenu.addEventListener('mouseleave', function() {
+                mobileMenu.classList.add('hidden');
+            });
+
+            // Cierra el menú al hacer clic en un enlace
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Oculta el menú móvil si se redimensiona a escritorio
+            window.addEventListener('resize', function() {
+                if (window.innerWidth >= 768) {
+                    closeMenus();
+                }
+            });
+        }
+
+        // Datos de cursos
+        const cursos = [
+            { categoria: 'primaria', img: "imagenes/Matematica/Primaria.jpg", titulo: 'De 1ero a 6to: Sumas y Restas', descripcion: 'Aprende los fundamentos de la aritmética: sumas, restas y problemas básicos. Además nos enfocaremos no solo en números enteros sino tambiénen los Fraccionarios' },
+            { categoria: 'primaria', img: "imagenes/Matematica/Primaria1.jpg", titulo: 'De 1ero a 6to: Geometría Básica', descripcion: 'Descubre las formas, figuras y conceptos básicos de la geometría para primaria.' },
+            { categoria: 'primaria', img: "imagenes/Matematica/TareaDirigidas.jpg", titulo: 'Tareas Dirigidas De 1ero a 6to: ', descripcion: 'Atención Grupal para reforzar conceptos como: División por más de una Cifra, Fracciones, mcm, MCD, Fracciones Propias o impropias, etc.' },
+            { categoria: 'bachillerato', img: "imagenes/Matematica/Bachillerato1.jpg", titulo: 'Álgebra', descripcion: 'Domina ecuaciones de 1er y 2do grado, polinomios y factorización. Aprenderas a Factorizar: Método de Ruffini, Trinomio Cuadrado Perfecto' },
+            { categoria: 'bachillerato', img: "imagenes/Matematica/Bachillerato2.jpg", titulo: 'Trigonometría', descripcion: 'Aprende sobre ángulos, triángulos y funciones trigonométricas. Resolución de Triángulo. Método del Seno y Coseno' },
+            { categoria: 'bachillerato', img: "imagenes/Matematica/Bachillerato3.jpg", titulo: 'Funciones', descripcion: 'Aprenderas que es una Relación y que es una Funcion, a buscar el Dominio, Rango y graficar diferentes tipos de Funciones: Afin, Cuadrática, Exponencial, Logarítmicas, Racionales e Irracionales.' },
+            { categoria: 'universitaria', img: "imagenes/Matematica/PreCalculo.jpg", titulo: 'Pre-Calculo', descripcion: 'Aprende a Manejar funciones Reales y sus Gráficas, así como los conceptos básicos de límites y continuidad. Comienza a estudiar el concepto de derivada y despues Todos los Métodos de Derivación.' },
+            { categoria: 'universitaria', img: "imagenes/Matematica/calculo.jpg", titulo: 'Cálculo Integral', descripcion: 'Estudia Todos los Métodos de Integración, Aplicaciones de integración: áreas bajo la curva y aplicaciones avanzadas: Cálculo de Longitud de Curvas y  Volúmenes: Sólidos de revolución, Método de la arandela, el disco y del cascarón.' },
+            
+            { categoria: 'universitaria', img: "imagenes/Matematica/calculo3.jpg", titulo: 'Calculo Avanzado', descripcion: 'Comienza a estudiar Sucesiones: infinitas, monotonas, acotadas; Series: infinitas, creiterios de convergencias. Aprende a desarrollar Series de Potencias: Polinomios de Tylor y McLaurin. Resuelve ecuaciones diferenciales y modela fenómenos reales.' },
+            { categoria: 'estadistica', img: "imagenes/Matematica/EstadisticaDescriptiva.jpg", titulo: 'Estadistica Descriptiva', descripcion: 'Estudiaras: tipos de datos. frecuencias. Medidas de tendencia central: media, mediana y moda. Medidas de dispersión: rango, varianza, desviación estándar y coeficiente de variación. Medidas de posición: cuartiles, percentiles.Forma de la distribución: simetría y curtosis.' },
+            { categoria: 'estadistica', img: "imagenes/Matematica/EstadisticaInferencial.jpg", titulo: 'Estadistica Inferencial', descripcion: 'Aprenderas a inferir a partir de una muestra. Pruebas de hipótesis: formulación de hipótesis nula y alternativa, nivel de significancia, valor p. Pruebas para medias, proporciones, diferencias entre grupos (t-student, chi-cuadrado, ANOVA, etc). Correlación y regresión.' },
+            { categoria: 'estadistica', img: "imagenes/Matematica/DiseñoEstadistica.jpg", titulo: 'Diseños de Experimentos', descripcion: 'Aprenderas a estructurar datos. Estudiaras: Aleatorización, replicación y control local (o bloqueo). Tipos de diseños: completamente aleatorizado, en bloques aleatorizados, cuadrado latino, factorial, etc. Análisis de varianza (ANOVA): herramienta clave para comparar medias entre tratamientos.' },
+            { categoria: 'ciencias', img: "imagenes/Matematica/Quimica.jpg", titulo: 'Química Inorgánica', descripcion: 'Explora la estructura atómica, enlaces y reacciones químicas. Aprenderas la Nomenclatura de Compuestos Inorgánicos: Óxidos, Hidruros, Ácidos, Bases y Sales. Soluciones, Estequimetria, Electroquímica (PH y POH)' },
+            { categoria: 'ciencias', img: "imagenes/Matematica/Fisica.jpg", titulo: 'Física', descripcion: 'Aprende resolver problemas de Orden de Magnitud, cinemática básica (movimientos). Dinámica (leyes de Newton), trabajo, energía, potencia, impulso y cantidad de movimiento, ondas, sonido, óptica, electricidad y magnetismo.' },
+            { categoria: 'ciencias', img: "imagenes/Matematica/Quimica1.jpg", titulo: 'Química Orgánica', descripcion: 'Aprenderas Compuestos organicos: Alcanos, Alquenos, Alquinos. Grupos Funcionales: Aromáticos, Alcholes, Cetonas, Esteres, Aldehidos, Ácidos Carboxilicos, entre otros. Aprenderas a nombrarlos y a formularlos según la Nomenclatura IUPAC.' },
+        ];
+
+        const galeria = document.getElementById('galeria-cursos');
+        const btns = document.querySelectorAll('.categoria-btn');
+
+        // Exponer función global para que los enlaces inline onclick puedan llamarla
+        window.filtrarCategoria = function(cat) {
+            renderGaleria(cat);
+            // actualizar estado visual de botones
+            btns.forEach(btn => {
+                if (btn.dataset.categoria === cat) {
+                    btn.classList.add('categoria-activa');
+                } else {
+                    btn.classList.remove('categoria-activa');
+                }
+            });
+            // cerrar menú móvil si está abierto
+            try {
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+            } catch (e) {}
+            // hacer scroll a la galería (si existe)
+            if (galeria) galeria.scrollIntoView({behavior:'smooth'});
+        };
+
+        function renderGaleria(filtro) {
+            if (!galeria) return;
+            galeria.innerHTML = '';
+            let filtrados = filtro === 'todos' ? cursos : cursos.filter(c => c.categoria === filtro);
+            filtrados.forEach(curso => {
+                const div = document.createElement('div');
+                div.className = 'relative foto-curso rounded-xl overflow-hidden shadow-lg bg-white fade-in';
+                div.innerHTML = `
+                    <img src="${curso.img}" alt="${curso.titulo}" class="w-full h-48 object-cover">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-2 text-white text-lg font-semibold">${curso.titulo}</div>
+                    <div class="descripcion-hover">${curso.descripcion}</div>
+                `;
+                galeria.appendChild(div);
+            });
+        }
+
+        btns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                btns.forEach(b => b.classList.remove('categoria-activa'));
+                btn.classList.add('categoria-activa');
+                renderGaleria(btn.dataset.categoria);
+            });
+        });
+
+        // Inicializar
+        renderGaleria('todos');
+        if (btns[0]) btns[0].classList.add('categoria-activa');
+
+        // Botón flotante scroll top
+        const btnScrollTop = document.getElementById('btn-scroll-top');
+        if (btnScrollTop) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 200) {
+                    btnScrollTop.classList.remove('opacity-0', 'pointer-events-none');
+                    btnScrollTop.classList.add('opacity-100');
+                } else {
+                    btnScrollTop.classList.add('opacity-0', 'pointer-events-none');
+                    btnScrollTop.classList.remove('opacity-100');
+                }
+            });
+            btnScrollTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+    });
+    </script>
+<!-- Botón flotante ir al inicio -->
+<button id="btn-scroll-top" title="Ir al inicio" class="fixed bottom-6 right-6 z-50 bg-primary text-white rounded-full shadow-lg p-4 text-2xl hover:bg-blue-700 transition-opacity opacity-0 pointer-events-none" aria-label="Ir al inicio">
+    <i class="fas fa-arrow-up"></i>
+</button>
+</body>
+</html>

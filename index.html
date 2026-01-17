@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Cursos - Ciencia, Matemática y Programación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/main.js" defer></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#10b981',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-light text-dark" id="page-body">
+    <!-- Header -->
+    <header class="bg-transparent shadow-md sticky top-0 z-50 backdrop-blur-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center relative">
+            <div class="flex items-center">
+                <i class="fas fa-graduation-cap text-primary text-3xl mr-2"></i>
+                <h1 class="text-2xl font-bold text-dark">AprendeYa</h1>
+            </div>
+            <!-- Menú de escritorio -->
+            <nav id="desktop-menu" class="hidden md:flex space-x-8 ml-8 md:static md:visible invisible absolute bg-transparent">
+                <a href="#inicio" class="font-medium hover:text-primary transition">Inicio</a>
+                <a href="#matematica" class="font-medium hover:text-primary transition">Matemática</a>
+                <a href="#ciencia" class="font-medium hover:text-primary transition">Ciencia</a>
+                <a href="#programacion" class="font-medium hover:text-primary transition">Programación</a>
+                <a href="#contacto" class="font-medium hover:text-primary transition">Contacto</a>
+            </nav>
+            <!-- Botón menú móvil -->
+            <button id="menu-toggle" class="md:hidden text-dark focus:outline-none ml-auto">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+            <!-- Botón alternar tema -->
+            <button id="theme-toggle" aria-label="Alternar tema" class="ml-4 flex items-center gap-2 bg-transparent border border-transparent rounded-full p-2 hover:bg-white/10 focus:outline-none">
+                <i id="theme-icon" class="fas fa-moon text-lg text-dark"></i>
+            </button>
+            <!-- Menú móvil alineado a la izquierda -->
+            <nav id="mobile-menu" class="md:hidden hidden flex-col shadow-lg absolute left-0 top-16 rounded-lg w-3/4 max-w-xs z-50 text-left backdrop-blur-md">
+                <a href="#inicio" class="block px-6 py-3 font-medium hover:text-primary transition">Inicio</a>
+                <a href="#matematica" class="block px-6 py-3 font-medium hover:text-primary transition">Matemática</a>
+                <a href="#ciencia" class="block px-6 py-3 font-medium hover:text-primary transition">Ciencia</a>
+                <a href="#programacion" class="block px-6 py-3 font-medium hover:text-primary transition">Programación</a>
+                <a href="#contacto" class="block px-6 py-3 font-medium hover:text-primary transition">Contacto</a>
+            </nav>
+        </div>
+    </header>
+    <script>
+    // Menú móvil toggle y visibilidad exclusiva
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const desktopMenu = document.getElementById('desktop-menu');
+        function closeMenus() {
+            mobileMenu.classList.add('hidden');
+        }
+        menuToggle.addEventListener('click', function() {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+        // Mostrar el menú móvil al pasar el mouse sobre el icono
+        menuToggle.addEventListener('mouseenter', function() {
+            mobileMenu.classList.remove('hidden');
+        });
+        // Ocultar el menú móvil al salir el mouse del icono o del menú
+        menuToggle.addEventListener('mouseleave', function() {
+            setTimeout(() => {
+                if (!mobileMenu.matches(':hover')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            }, 0);
+        });
+        mobileMenu.addEventListener('mouseleave', function() {
+            mobileMenu.classList.add('hidden');
+        });
+        // Cierra el menú al hacer clic en un enlace
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        // Oculta el menú móvil si se redimensiona a escritorio
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 768) {
+                closeMenus();
+            }
+        });
+    });
+    </script>
+    
+</div>
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg text-white py-20 bg-[#1A1A1A] bg-[linear-gradient(to_right,#313131_1px,transparent_1px),linear-gradient(to_bottom,#313131_2px,transparent_2px)] bg-[size:2rem_2rem]" style="
+    padding-top: 30px;
+    padding-bottom: 30px;">
+        <div class="container mx-auto px-4 text-center ">
+            <h2  class="text-4xl md:text-6xl font-bold mb-6">Aprende con los Mejores Cursos</h2>
+            
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Explora nuestros cursos especializados en Ciencia, Matemática y Programación para todos los niveles</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="CursosMatemáticaCiencia.html" target="_blank" rel="noopener" class="border-2 border-white text-white font-bold py-3 px-6 rounded-full hover:bg-white hover:text-primary transition text-center select-none cursor-pointer inline-block">
+                    Ver Cursos de Matemática y Ciencia
+                </a>
+                <a href="CursosProgramacion.html" target="_blank" rel="noopener" class="border-2 border-white text-white font-bold py-3 px-6 rounded-full hover:bg-white hover:text-primary transition text-center select-none cursor-pointer inline-block">
+                    Ver Cursos de Programación y Desarrollo
+                </a>
+                
+            </div>
+        </div>
+        
+    </section>
+    
+    <!-- Sección Perfil William O Lozano G -->
+    <section class="py-12 bg-light dark:bg-dark">
+        <div class="container mx-auto px-4 flex flex-col items-center">
+            <img src="imagenes/WilliamLozano.svg" alt="William O Lozano G" class="w-40 h-40 rounded-full object-cover shadow-lg mb-6 border-4 border-primary">
+            <h3 class="text-2xl md:text-3xl font-bold text-dark dark:text-light mb-2 text-center">William O Lozano G</h3>
+            <p class="text-gray-500 dark:text-gray-200 max-w-2xl text-center text-lg md:text-xl">Soy profesor con 30+ años de experiencia enseñando Matemática y Ciencia a estudiantes de todos los niveles. En continua actualización en la Programación, con dominio de varios lenguajes. Me especializo en enseñar a programar desde cero. Mi pasión es motivar y guiar a mis alumnos para que alcancen su máximo potencial, utilizando metodologías puntuales y recursos digitales modernos.</p>
+        </div>
+    </section>
+    <!-- Sección Zoom y Google Meet -->
+    <section class="flex flex-col items-center justify-center mb-10">
+        <div class="flex flex-row justify-center items-center gap-10 mb-4">
+            <img src="imagenes/Zomm Meet/Zoom.svg" alt="Logo Zoom" class="w-24 h-24 object-contain zoom-logo rounded-lg" loading="lazy">
+            <img src="imagenes/Zomm Meet/Meet.svg" alt="Logo Google Meet" class="w-24 h-24 object-contain zoom-logo rounded-lg" loading="lazy">
+        </div>
+        <p class="text-center text-lg font-semibold text-gray-500">Clases Personales: Presenciales o Virtuales</p>
+        <p class="text-center text-lg font-semibold text-gray-500">Agenda tu Clase. Horario: </p>
+            <ul class="text-center text-lg font-semibold text-gray-500" style="font-size: 13px ">
+                <li>Lunes a Viernes: 8:00 AM - 6:00 PM</li>
+                <li>Sábados: 2:00 PM - 6:00 PM</li>
+            </ul>
+    </section>
+
+        <!-- Contact Section (Tailwind responsive, form removed) -->
+        <section id="contact" class="py-12">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold">Contáctame</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Si necesitas contactarme, puedes hacerlo a través de los siguientes medios.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <!-- Columna: Información -->
+                    <div class="flex flex-col items-center text-center space-y-4">
+                        <div>
+                            <!--<i class="fas fa-map-marker-alt mr-2"></i>-->
+                            <h3 class="text-lg font-semibold">Dirección</h3>
+                            <i class="fas fa-map-marker-alt text-[#D60B06] text-2xl md:text-3xl" aria-hidden="true" ></i>
+                            <span class="not-sr-only text-gray-500">Av. J10, Calle 19. Los Bloques. Antiguo Local ORGANIC Juice Bar Frutas y Delicatessen Rubio. Frente a la Farmacia la Botica</span>
+                            
+                        </div>
+                        <!-- Icono de WhatsApp agregado -->
+                        <div>
+                            <h3 class="text-lg font-semibold">Teléfono</h3>
+                            <p class="text-gray-500">
+                                <a href="https://wa.me/584247477976?text=Hola%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20cursos." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-gray-500 hover:text-primary transition" aria-label="Enviar mensaje por WhatsApp">
+                                    <i class="fab fa-whatsapp text-green-500 text-2xl md:text-3xl" aria-hidden="true"></i>
+                                    <span class="not-sr-only">+58 424 7477 976</span>
+                                </a>
+                            </p>
+                        </div>
+                        <!-- Icono de WhatsApp agregado -->
+                        <!--<div>
+                            <h3 class="text-lg font-semibold">WhatsApp</h3>
+                            <p><a href="https://wa.me/584247477976?text=Hola%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20cursos." target="_blank" rel="noopener noreferrer" class="text-primary font-semibold">Envíame un mensaje por WhatsApp</a></p>
+                        </div> -->
+                        <div>
+                            <h3 class="text-lg font-semibold">WhatsApp</h3>
+                            <p><a href="whatsApp.html" target="_blank" class="font-medium transition menu-link">Envíame un mensaje por WhatsApp</a></p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold"></h3><img src="imagenes/Matematica/Gmail.svg" alt="Curso para Primaria logo" loading="lazy" class="block mx-auto w-10 h-10 md:w-10 md:h-10 lg:w-10 lg:h-10 object-contain transform transition-transform duration-200 hover:scale-105" />
+                            <!--<i class="fas fa-map-marker-alt mr-2"></i>-->
+                        <strong class="text-min font-semibold">e-mail: </h3>
+                            <span class="not-sr-only text-gray-500">wolg67@gmail.com</span>
+                            
+                        </div>
+                    </div>
+
+                    <!-- Columna: Mapa (miniatura que abre Google Maps en nueva pestaña) -->
+                    <div class="flex justify-center items-center">
+                        <div class="w-full max-w-md">
+                            <a href="https://www.google.com/maps/place/Organic+Juice+Bar+Frutas+y+Delicatessen+Rubio/@7.696245,-72.367973,13z/data=!4m15!1m8!3m7!1s0x8e663e439229c16f:0xa0e8d1a10fc2c852!2sRubio+5030,+T%C3%A1chira,+Venezuela!3b1!8m2!3d7.7040873!4d-72.3567839!16s%2Fm%2F0266q4c!3m5!1s0x8e663e3e8c3054ef:0x8d7c19da29e65e15!8m2!3d7.6963025!4d-72.3500005!16s%2Fg%2F11dx9x2f4k?hl=en&entry=ttu&g_ep=EgoyMDI1MTAwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="block group">
+                                <div class="relative w-full h-64 rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                                    <!-- Miniatura real (Google Static Maps). Reemplaza YOUR_API_KEY por tu clave si la tienes -->
+                                    <img
+                                        src="imagenes/Mapa ORGANIC.svg"
+                                        alt="Mapa: Organic Juice Bar - Rubio"
+                                        class="w-full h-full object-cover"
+                                        loading="lazy"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    />
+
+                                    <!-- Fallback: SVG indicador (oculto por defecto, se muestra si la imagen falla) -->
+                                    <div class="hidden w-full h-full flex items-center justify-center" style="display: none;">
+                                        <div class="w-full h-full flex items-center justify-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-gray-400 group-hover:text-gray-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c1.657 0 3-1.343 3-3S13.657 5 12 5 9 6.343 9 8s1.343 3 3 3z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s8-4.5 8-11a8 8 0 10-16 0c0 6.5 8 11 8 11z" />
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                    <!-- Texto superpuesto -->
+                                    <div class="absolute bottom-4 left-4 text-left pointer-events-none">
+                                        <p class="text-white/90 font-semibold drop-shadow-md">Organic Juice Bar - Rubio</p>
+                                        <p class="text-white/70 text-sm drop-shadow-sm">Haz clic para abrir en Google Maps</p>
+                                    </div>
+
+                                    <!-- Botón pequeño en la esquina -->
+                                    <span class="absolute top-4 right-4 bg-primary text-white text-xs font-semibold px-3 py-1 rounded-md shadow-sm">Ver en el Mapa</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA centrado debajo de las dos columnas -->
+                <div class="mt-8 flex justify-center">
+                    <div class="text-center">
+                        <h3 class="text-lg font-semibold mb-2">¿Tienes alguna duda?</h3>
+                        <p class="text-gray-500 mb-4">Escríbeme por WhatsApp o por correo y te responderé lo antes posible.</p>
+                        <a href="whatsApp.html" target="_blank" rel="noopener noreferrer" class="inline-block bg-primary text-white py-2 px-6 rounded-lg hover:opacity-90 transition">Enviar Mensaje</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+            </div>
+
+        </section><!-- /Contact Section -->
+    <!-- Matemática Section -->
+    <section id="matematica" class="py-10 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Cursos de Matemática</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Cursos de matemáticas para todos los niveles académicos</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Primaria -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+                    <div class="text-center mb-4">
+                        <!--<i class="fas fa-calculator text-4xl text-primary mb-3"></i> -->
+                        <img src="imagenes/Matematica/Primaria.svg" alt="Curso para Primaria logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-24 md:h-24 lg:w-28 lg:h-28 object-contain transform transition-transform duration-200 hover:scale-105" />
+                        <h4 class="text-xl font-bold">Matemáticas Primaria</h4>
+                        
+                    </div>
+                    <p class="text-gray-600 mb-4">Fundamentos de aritmética, geometría y problemas básicos</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Sumas y restas</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Multiplicación y división</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Fracciones</li>
+                    </ul>
+                    <button class="w-full bg-[#FBC840] text-white py-2 rounded-lg hover:bg-[#FCD770] transition">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- Bachillerato -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+                    <div class="text-center mb-4">
+                        <!--<i class="fas fa-square-root-alt text-4xl text-primary mb-3"></i>-->
+                        <img src="imagenes/Matematica/Bachiller.svg" alt="Curso para Bachiller logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-24 md:h-24 lg:w-28 lg:h-28 object-contain transform transition-transform duration-200 hover:scale-105" />
+                        <h4 class="text-xl font-bold">Matemáticas Bachillerato</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Álgebra, trigonometría, cálculo y estadística</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Álgebra lineal</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Trigonometría</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Cálculo diferencial</li>
+                    </ul>
+                    <button class="w-full bg-[#FF4F4F] text-white py-2 rounded-lg hover:bg-[#FB0000] transition">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- Universitario -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+                    <div class="text-center mb-4">
+                        <!--<i class="fas fa-infinity text-4xl text-primary mb-3"></i>-->
+                        <img src="imagenes/Matematica/Universidad.svg" alt="Universitario logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-24 md:h-24 lg:w-28 lg:h-28 object-contain transform transition-transform duration-200 hover:scale-105" />
+                        <h4 class="text-xl font-bold">Matemáticas Universitaria</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Cálculo avanzado, álgebra abstracta y análisis matemático</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Cálculo integral</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Álgebra abstracta</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Ecuaciones diferenciales</li>
+                    </ul>
+                    <button class="w-full bg-[#69CC44] text-white py-2 rounded-lg hover:bg-[#B3E59F] transition">
+                        Inscribirse
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ciencia Section -->
+    <section id="ciencia" class="py-10 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Cursos de Ciencia</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Cursos de Química, Física y Electrónica para todos los niveles</p>
+            </div>
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold mb-6 text-center">Química, Física y Electrónica</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Química -->
+                    <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+                        <div class="text-center mb-4">
+                        <!-- <i class="fas fa-flask text-4xl text-secondary mb-3"></i>-->
+                        <img src="imagenes/Matematica/Quimica.svg" alt="Curso de Química logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-24 md:h-24 lg:w-28 lg:h-28 object-contain transform transition-transform duration-200 hover:scale-105" />    
+                        <h4 class="text-xl font-bold">Química</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">Estructura atómica, reacciones químicas y química orgánica</p>
+                        <ul class="mb-4 space-y-2">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Estructura molecular</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Reacciones ácido-base</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Química orgánica</li>
+                        </ul>
+                        <button class="w-full bg-[#D94A56] text-white py-2 rounded-lg hover:bg-[#E6868D] transition">
+                            Inscribirse
+                        </button>
+                    </div>
+                    <!-- Física -->
+                    <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+                        <div class="text-center mb-4">
+                            <!--<i class="fas fa-atom text-4xl text-secondary mb-3"></i>-->
+                            <img src="imagenes/Matematica/fisica.svg" alt="Curso de Física logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-24 md:h-24 lg:w-28 lg:h-28 object-contain transform transition-transform duration-200 hover:scale-105" />
+                            <h4 class="text-xl font-bold">Física</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">Mecánica, termodinámica, electromagnetismo y óptica</p>
+                        <ul class="mb-4 space-y-2">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Leyes de Newton</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Termodinámica</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Ondas y sonido</li>
+                        </ul>
+                        <button class="w-full bg-[#455A64] text-white py-2 rounded-lg hover:bg-[#98ADB8] transition">
+                            Inscribirse
+                        </button>
+                    </div>
+                    <!-- Electrónica -->
+                    <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+                        <div class="text-center mb-4">
+                            <!--<i class="fas fa-atom text-4xl text-secondary mb-3"></i>-->
+                            <img src="imagenes/Matematica/Electronica.svg" alt="Curso de Electrónica logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-24 md:h-24 lg:w-28 lg:h-28 object-contain transform transition-transform duration-200 hover:scale-105" />
+                            <h4 class="text-xl font-bold">Electrónica</h4>
+                        </div>
+                        <p class="text-gray-600 mb-4">Resistencias, Conductores, Electromagnetismo</p>
+                        <ul class="mb-4 space-y-2">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Ley de Ohm</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Leyes de Kirchoff</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Ley de Biot-Savart</li>
+                        </ul>
+                        <button class="w-full bg-[#00763A] text-white py-2 rounded-lg hover:bg-[#00AA55] transition">
+                            Inscribirse
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programación y Desarrollo Section -->
+    <section id="programacion" class="py-10 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Cursos de Programación y Desarrollo</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Aprende las tecnologías más demandadas del mercado</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Git -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <i class="fab fa-git-alt text-4xl text-red-500 mb-3"></i>
+                        <h4 class="text-xl font-bold">Git</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Control de versiones distribuido para proyectos de software</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Fundamentos de Git</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Ramas y fusiones</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Resolución de conflictos</li>
+                    </ul>
+                    <button class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+
+                <!-- GitHub -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <i class="fab fa-github text-4xl text-gray-800 mb-3"></i>
+                        <h4 class="text-xl font-bold">GitHub</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Plataforma para alojar y colaborar en proyectos con Git</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Repositorios y issues</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Pull requests y revisiones</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> GitHub Actions</li>
+                    </ul>
+                    <button class="w-full bg-gray-800 text-white py-2 rounded-lg hover:bg-gray-900 transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+
+                <!-- Go -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <i class="fab fa-golang text-4xl text-cyan-500 mb-3"></i>
+                        <h4 class="text-xl font-bold">Go</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Lenguaje de programación eficiente y concurrente</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Sintaxis y estructuras</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Concurrencia con goroutines</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Desarrollo de APIs</li>
+                    </ul>
+                    <button class="w-full bg-cyan-500 text-white py-2 rounded-lg hover:bg-cyan-600 transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- C -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <img src="imagenes/programacion/C.svg" alt="Arduino logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain" /> 
+                        <h4 class="text-2xl font-bold">Lenguaje C</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">El lenguaje de programación C es usado para desarrollar sistemas operativos, controladores y software embebido.</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Fundamentos de C</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Control de Flujo</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Pilas y Colas</li>
+                    </ul>
+                    <button class="w-full bg-[#2D3CA6] text-white py-2 rounded-lg hover:bg-[#7481DA] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- C++ -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <img src="imagenes/programacion/C++.svg" alt="Arduino logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain" /> 
+                        <h4 class="text-2xl font-bold">Lenguaje C++</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">El lenguaje de programación C++ es un lenguaje de programación multiparadigma. Combina la eficiencia de C con características de programación orientada a objetos.</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Fundamentos de C++</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> POO</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Manejo de Archivos</li>
+                    </ul>
+                    <button class="w-full bg-[#00589C] text-white py-2 rounded-lg hover:bg-[#0088EC] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- C# -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <img src="imagenes/programacion/CS.svg" alt="Arduino logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain" /> 
+                        <h4 class="text-2xl font-bold">Lenguaje C#</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">El lenguaje de programación moderno, orientado a objetos. Sirve para crear aplicaciones de escritorio, web, móviles, juegos y servicios en la nube.</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>  Aplicacionesen de escritorio</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Aplicacionesen la web,</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Servicios en la nube</li>
+                    </ul>
+                    <button class="w-full bg-[#37474F] text-white py-2 rounded-lg hover:bg-[#6B8998] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- Python -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <img src="imagenes/programacion/Python.svg" alt="Arduino logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain" /> 
+                        <h4 class="text-xl font-bold">Python</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Programación orientada a objetos, desarrollo web y ciencia de datos</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Fundamentos de Python</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Django y Flask</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Pandas y NumPy</li>
+                    </ul>
+                    <button class="w-full bg-[#FABD07] text-white py-2 rounded-lg hover:bg-[#0277BD] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- Arduino -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                    <img src="imagenes/programacion/Arduino.svg" alt="Arduino logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain" />
+                        <h4 class="text-xl font-bold">Arduino</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Arduino es un lenguaje sencillo para crear proyectos electrónicos y prototipos</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Introducción a Arduino</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Electrónica básica</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Programación básica</li>
+                    </ul>
+                    <button class="w-full bg-[#009688] text-white py-2 rounded-lg hover:bg-[#00CCB8] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- HTML/CSS -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <i class="fab fa-html5 text-4xl text-orange-500 mb-3"></i>
+                        <h4 class="text-xl font-bold">HTML & CSS</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Creación de páginas web responsivas y diseño moderno</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Estructura HTML</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Diseño CSS</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Flexbox y Grid</li>
+                    </ul>
+                    <button class="w-full bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600 transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- TypeScript -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <i class="fab fa-js-square text-4xl text-blue-600 mb-3"></i>
+                        <h4 class="text-xl font-bold">TypeScript</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Superset de JavaScript con tipado estático y desarrollo moderno</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Tipos y anotaciones</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Programación orientada a objetos</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Integración con frameworks</li>
+                    </ul>
+                    <button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- Tailwind CSS -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-wind text-4xl text-blue-500 mb-3"></i>
+                        <h4 class="text-xl font-bold">Tailwind CSS</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Framework CSS utilitario para desarrollo rápido</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Utilidades de Tailwind</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Componentes reutilizables</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Personalización</li>
+                    </ul>
+                    <button class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- Astro -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                    <!--<i class="fas fa-database text-4xl text-[#F3DC45] mb-3"></i>-->
+                    <img src="imagenes/programacion/Astro.svg" alt="Kotlin logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain" />
+                    
+                        <h4 class="text-xl font-bold">Astro</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Astro framework moderno para crear sitios web rápidos y ligeros. </p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Instalación </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Creación de un proyecto</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> La Slands Architecture</li>
+                    </ul>
+                    <button class="w-full bg-[#E942B7] text-white py-2 rounded-lg hover:bg-[#F39CD9] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                
+                <!-- React -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <i class="fab fa-react text-4xl text-blue-400 mb-3"></i>
+                        <h4 class="text-xl font-bold">React</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Desarrollo de interfaces de usuario interactivas</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Componentes y props</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Hooks y estado</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Router y efectos</li>
+                    </ul>
+                    <button class="w-full bg-blue-400 text-white py-2 rounded-lg hover:bg-blue-500 transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+
+                <!-- Node.js -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <i class="fab fa-node-js text-4xl text-green-600 mb-3"></i>
+                        <h4 class="text-xl font-bold">Node.js</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Desarrollo de servidores y aplicaciones backend</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Fundamentos de Node.js</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Express.js</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> APIs REST</li>
+                    </ul>
+                    <button class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+
+                <!-- Next.js -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-bolt text-4xl text-[#7F7F7F] mb-3"></i>
+                        <h4 class="text-xl font-bold">Next.js</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Framework React para aplicaciones web modernas</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Renderizado SSR/SSG</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> API Routes</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Optimización</li>
+                    </ul>
+                    <button class="w-full bg-[#7F7F7F] text-white py-2 rounded-lg hover:bg-[#C4C4C4] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+
+                <!-- PHP -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <i class="fab fa-php text-4xl text-blue-700 mb-3"></i>
+                        <h4 class="text-xl font-bold">PHP</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Lenguaje de servidor para desarrollo web dinámico</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Fundamentos PHP</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> PDO y MySQL</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Frameworks (Laravel)</li>
+                    </ul>
+                    <button class="w-full bg-blue-700 text-white py-2 rounded-lg hover:bg-blue-800 transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- PHPMyAdmin -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                    <!--<i class="fas fa-database text-4xl text-[#A5B68C] mb-3"></i>-->
+                    <img src="imagenes/BaseDatos/PHPMyAdmin.svg" alt="PHPMyAdmin logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain" />
+                    <h4 class="text-xl font-bold">PHPMyAdmin</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">PHPMyAdmin permite administrar Bases de Datos MySQL y MariaDB.
+                    </p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> La Interfaz gráfica, Crear Bases de Datos.  </li>       
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Realiza Consultas con SQL</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Configurar Administrador y Pasword</li>
+                    </ul>
+                    <button class="w-full bg-[#F09507] text-white py-2 rounded-lg hover:bg-[#FBC068] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- SQL -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-database text-4xl text-purple-500 mb-3"></i>
+                        <h4 class="text-xl font-bold">SQL</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Gestión y manipulación de bases de datos relacionales</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Consultas SQL</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Joins y subconsultas</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Gestión de transacciones</li>
+                    </ul>
+                    <button class="w-full bg-purple-500 text-white py-2 rounded-lg hover:bg-purple-600 transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+
+                <!-- MongoDB -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-leaf text-4xl text-green-700 mb-3"></i>
+                        <h4 class="text-xl font-bold">MongoDB</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Base de datos NoSQL para aplicaciones modernas</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Documentos y colecciones</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Queries y agregaciones</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Conexión con Node.js</li>
+                    </ul>
+                    <button class="w-full bg-green-700 text-white py-2 rounded-lg hover:bg-green-800 transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- MySQL -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                    <!--<i class="fas fa-database text-4xl text-[#F3DC45] mb-3"></i>-->
+                    <img src="https://cdn.simpleicons.org/mysql" alt="MySQL logo" loading="lazy" class="block mx-auto w-12 h-12 md:w-16 md:h-16 object-contain" />
+                        <h4 class="text-xl font-bold">MySQL</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Base de datos relacional para aplicaciones modernas</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Aplicación de CRUD</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Consultas SQL</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Conexión con Node.js</li>
+                    </ul>
+                    <button class="w-full bg-[#4479A1] text-white py-2 rounded-lg hover:bg-[#4465BF] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+            <!-- ORACLE -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                    <!--<i class="fas fa-database text-4xl text-[#A5B68C] mb-3"></i>-->
+                    <img src="imagenes/BaseDatos/ORACLE.svg" alt="ORACLE logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-24 md:h-24 lg:w-28 lg:h-28 object-contain transform transition-transform duration-200 hover:scale-105" />
+                    <h4 class="text-xl font-bold">Oracle</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Usado en entornos empresariales para almacenar, gestionar y recuperar grandes volúmenes de datos de forma segura y eficiente
+                    </p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Instalación y administración</li> 
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Optimización de consultas</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Gestión de usuarios y seguridad.</li>
+                    </ul>
+                    <button class="w-full bg-[#E30613] text-white py-2 rounded-lg hover:bg-[#BC0A05] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- SQLite  -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                    <!--<i class="fas fa-database text-4xl text-[#A5B68C] mb-3"></i>-->
+                    <img src="https://cdn.simpleicons.org/SQLite" alt="MariaDB logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain" />
+                    <h4 class="text-xl font-bold">SQLite</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Base de datos relacional ligera, sin servidor y basada en archivos, ideal para aplicaciones móviles
+                    </p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Creación de tablas</li>       
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Consultas SQL</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Transacciones Integradas en aplicaciones</li>
+                    </ul>
+                    <button class="w-full bg-[#003B57] text-white py-2 rounded-lg hover:bg-[#006FA4] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                
+                <!-- SQL Server -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                    <!--<i class="fas fa-database text-4xl text-[#A5B68C] mb-3"></i>-->
+                    <img src="imagenes/BaseDatos/SQLServer.svg" alt="SQL Server logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain" />
+                    <h4 class="text-xl font-bold">SQL Server</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Base de datos de Microsoft para aplicaciones en entornos Windows
+                    </p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Esquemas y procedimientos</li>       
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Transacciones ACID</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Lenguaje T-SQL</li>
+                    </ul>
+                    <button class="w-full bg-[#A91D22] text-white py-2 rounded-lg hover:bg-[#D82529] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- MariaDB -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                    <!--<i class="fas fa-database text-4xl text-[#A5B68C] mb-3"></i>-->
+                    <img src="https://cdn.simpleicons.org/mariadb" alt="MariaDB logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain" />
+                    <h4 class="text-xl font-bold">MariaDB</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Gestor de bases de datos compatible con MySQL, diseñado para ser rápido, seguro y escalable</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Instalación y Administración</li>       
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>SQL y optimización de consultas</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Replicación y seguridad </li>
+                    </ul>
+                    <button class="w-full bg-[#003545] text-white py-2 rounded-lg hover:bg-[#006988] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- PostgreSQL -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                    <!--<i class="fas fa-database text-4xl text-[#A5B68C] mb-3"></i>-->
+                    <img src="https://cdn.simpleicons.org/postgresql" alt="PostgreSQL logo" loading="lazy" class="block mx-auto w-12 h-12 md:w-16 md:h-16 object-contain" />
+                    <h4 class="text-xl font-bold">PostgreSQL</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Gestor de bases de datos potente y altamente extensible, que soporta características avanzadas como JSON</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Instalación y Administración</li>       
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> SQL avanzado</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Uso de extensiones</li>
+                    </ul>
+                    <button class="w-full bg-[#597CE5] text-white py-2 rounded-lg hover:bg-[#4479A1] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- Flutter -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <span class="inline-block align-middle mb-3">
+                            <svg width="40" height="40" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <path d="M156.7 17.6c-2.1-2.1-5.5-2.1-7.6 0L17.6 149.1c-2.1 2.1-2.1 5.5 0 7.6l36.7 36.7c2.1 2.1 5.5 2.1 7.6 0l131.5-131.5c2.1-2.1 2.1-5.5 0-7.6l-36.7-36.7z" fill="#47C5FB"/>
+                                    <path d="M245.9 117.2l-36.7-36.7c-2.1-2.1-5.5-2.1-7.6 0l-131.5 131.5c-2.1 2.1-2.1 5.5 0 7.6l36.7 36.7c2.1 2.1 5.5 2.1 7.6 0l131.5-131.5c2.1-2.1 2.1-5.5 0-7.6z" fill="#00569E"/>
+                                    <path d="M117.2 245.9l-36.7-36.7c-2.1-2.1-2.1-5.5 0-7.6l131.5-131.5c2.1-2.1 5.5-2.1 7.6 0l36.7 36.7c2.1 2.1 2.1 5.5 0 7.6l-131.5 131.5c-2.1 2.1-5.5 2.1-7.6 0z" fill="#00B5F8"/>
+                                    <path d="M156.7 17.6c-2.1-2.1-5.5-2.1-7.6 0L17.6 149.1c-2.1 2.1-2.1 5.5 0 7.6l36.7 36.7c2.1 2.1 5.5 2.1 7.6 0l131.5-131.5c2.1-2.1 2.1-5.5 0-7.6l-36.7-36.7z" fill="#00B5F8"/>
+                                </g>
+                            </svg>
+                        </span>
+                        <h4 class="text-xl font-bold">Flutter</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Framework para crear apps móviles y web con una sola base de código</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Widgets y layouts</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Integración con Firebase</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Publicación en tiendas</li>
+                    </ul>
+                    <button class="w-full bg-sky-500 text-white py-2 rounded-lg hover:bg-sky-600 transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- Java -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                        <i class="fab fa-java text-4xl text-red-600 mb-3"></i>
+                        <h4 class="text-xl font-bold">Java</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Lenguaje de programación orientado a objetos y multiplataforma</p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Sintaxis y POO</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Desarrollo de aplicaciones</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Manejo de excepciones</li>
+                    </ul>
+                    <button class="w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- Kotlin -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                    <!--<i class="fas fa-database text-4xl text-[#A5B68C] mb-3"></i>-->
+                    <img src="imagenes/programacion/Kotlin.svg" alt="Kotlin logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain" />
+                    <h4 class="text-xl font-bold">Kotlin</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Kotlin es un lenguaje de programación usado para desarrollar aplicaciones Android, backend y multiplataforma
+                    </p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Sintaxis básica y estructuras de control</li>       
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Desarrollo de aplicaciones Android </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Integración con Java</li>
+                    </ul>
+                    <button class="w-full bg-[#B323E9] text-white py-2 rounded-lg hover:bg-[#CC6CF0] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                <!-- VSCode -->
+                <div class="course-card bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                    <div class="text-center mb-4">
+                    <!--<i class="fas fa-database text-4xl text-[#F3DC45] mb-3"></i>-->
+                    <img src="imagenes/programacion/VSCode.svg" alt="Kotlin logo" loading="lazy" class="block mx-auto w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain" />
+                    
+                        <h4 class="text-xl font-bold">VSCode</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Editor de código gratuito para escribir y editar programas, páginas web y otros tipos de código. </p>
+                    <ul class="mb-4 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Instalación </li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Instalación de Extensiones</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> GitHub Copilot</li>
+                    </ul>
+                    <button class="w-full bg-[#0374B7] text-white py-2 rounded-lg hover:bg-[#049CF7] transition mt-auto">
+                        Inscribirse
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Lo que dicen nuestros estudiantes</h2>
+            </div>
+            <div class="flex justify-center">
+                <div id="testimonial-card" class="w-full max-w-md"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="hero-bg text-white py-16" style="padding-top: 15px; padding-bottom: 15px;">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">¿Listo para comenzar a aprender?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Únete al número de estudiantes que ya están aprendiendo con nuestros cursos</p>
+                <button class="border-2 border-white text-white font-bold py-3 px-8 rounded-full hover:bg-white hover:text-primary transition text-lg">
+                    Comenzar Ahora
+                </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-dark text-white py-12" style="padding-top: 5px; padding-bottom: 5px;">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">AprendeYa</h3>
+                    <p class="text-gray-400">Plataforma de educación en línea para ciencia, matemática y programación.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-0.1">Cursos</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#matematica" class="hover:text-white transition">Matemáticas</a></li>
+                        <li><a href="#ciencia" class="hover:text-white transition">Química</a></li>
+                        <li><a href="#ciencia" class="hover:text-white transition">Física</a></li>
+                        <li><a href="#programacion" class="hover:text-white transition">Programación</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-0.1">Enlaces</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Inicio</a></li>
+                        <li><a href="#ciencia" class="hover:text-white transition">Ciencia</a></li>
+                        <li><a href="#programacion" class="hover:text-white transition">Programación</a></li>
+                        <li><a href="#contacto" class="hover:text-white transition">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-0.1">Contacto</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center"><i class="fas fa-envelope mr-2"></i> wolg67@gmail.com</li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-2"></i> +58 4247477976</li>
+                        <li class="flex items-center"><i class="fas fa-map-marker-alt mr-2"></i> Av. J10, Calle 19. Los Bloques. Antiguo Local ORGANIC. Frente a la Farmacia la Botica</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-2 pt-2 text-center text-gray-400">
+                <p>&copy; 2025-2028 AprendeYa. Todos los derechos reservados. Táchira, Venezuela.</p>
+                <p>Autor: William O Lozano G.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- El JS ahora está en js/main.js -->
+    <script src="js/carrusel-testimonios.js" defer></script>
+</body>
+</html>

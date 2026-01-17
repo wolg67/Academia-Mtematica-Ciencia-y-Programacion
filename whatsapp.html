@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escríbeme por WhatsApp</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #040B14;
+      margin-bottom: 20px;
+    }
+    h4 {
+      text-align: center;
+      color: #040B14;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+
+    textarea {
+      height: 100px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background-color: #25D366;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #08ad45;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Profesor: William O Lozano G.</h2>
+    <h4 text-align: center> 📞 🇻🇪  58+ 424 7477 976</h4>
+    <!--📩-->
+    <h2> Escríbeme por WhatsApp</h2>
+    <form id="whatsappForm">
+      <label for="userPhone">Tu número de WhatsApp (Escribelo como el Patron del Ejemplo) ⬇️</label>
+      <input
+        type="tel"
+        id="userPhone"
+        placeholder="Ej: +58 412-1234567"
+        title="Tu número de WhatsApp"
+        required
+      />
+
+      <label for="userMessage">Tu mensaje</label>
+      <textarea
+        id="userMessage"
+        placeholder="Escribe aquí tu mensaje..."
+        title="Mensaje para el cliente"
+        required
+      ></textarea>
+
+      <button type="submit" class="btn">Enviar Mensaje</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('whatsappForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const userPhone = document.getElementById('userPhone').value.trim();
+      const userMessage = document.getElementById('userMessage').value.trim();
+
+      // Número al que se enviará el mensaje (el tuyo)
+      const yourNumber = '584247477976';
+
+      // Construir el mensaje
+      let fullMessage = userMessage;
+      if (userPhone) {
+        fullMessage = `Número del cliente: ${userPhone}\n\n${userMessage}`;
+      }
+
+      // Codificar el mensaje para URL
+      const encodedMessage = encodeURIComponent(fullMessage);
+
+      // Crear enlace de WhatsApp
+      const whatsappUrl = `https://wa.me/${yourNumber}?text=${encodedMessage} `;
+
+      // Abrir en nueva pestaña
+      window.open(whatsappUrl, '_blank');
+    });
+  </script>
+</body>
+</html>
